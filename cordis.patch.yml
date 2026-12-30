@@ -1,0 +1,10 @@
+# Inserts the Host plugin row for dsh-persistent-mode.
+- insert:
+    - id: dsh-persistent-mode
+      name: dsh-persistent-mode
+      config:
+        defaultMaxRounds: 50
+        defaultMaxMinutes: 120
+        maxConsecutiveErrors: 3
+        maxParallelAgents: 4
+        verifyTimeoutSeconds: 60

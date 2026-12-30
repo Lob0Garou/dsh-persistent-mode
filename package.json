@@ -1,0 +1,43 @@
+{
+  "name": "dsh-persistent-mode",
+  "displayName": "Persistent Mode",
+  "version": "0.3.0",
+  "description": "Multi-round persistent execution for DeepSeek Harness with operator-only verification gate (/persistent verify), parallel read-only specialists, interruptible waits, /goal conflict guard, and restart-safe state persistence.",
+  "license": "MIT",
+  "author": "Yuri Queiroz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lob0Garou/dsh-persistent-mode.git"
+  },
+  "homepage": "https://github.com/Lob0Garou/dsh-persistent-mode#readme",
+  "bugs": {
+    "url": "https://github.com/Lob0Garou/dsh-persistent-mode/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "persistent",
+    "agent",
+    "automation"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check lib/index.js && node --check lib/state.mjs && node --check lib/activity.mjs && node --check lib/team.mjs && node --check lib/verify.mjs && node --check lib/store.mjs && node --check lib/commands.mjs"
+  }
+}
